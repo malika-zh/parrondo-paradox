@@ -8,6 +8,9 @@ A reproducible computational and analytical study of **Parrondo's paradox** unde
 - **Individual drifts are negative:** $\mathbb{E}[\Delta X_A] = -0.01000$ and $\mathbb{E}[\Delta X_B] = -0.00870$[cite: 9, 10].
 - **Schedule & horizon sensitivity (`AABB`):** mean capital shifts from `-0.09` at $T = 100$ to `12.25` at $T = 1000$ and `74.63` at $T = 5000$[cite: 10].
 - **Phase map:** sweeps `A_only`, `B_only`, `ABAB`, `AABB`, `AAABBB`, and `RAND_50_50` across $\varepsilon \in [-0.005, 0.035]$ at step 2000[cite: 7].
+- **95% confidence intervals & initial-capital check ($T = 3000$, $\varepsilon = 0.005$):** `A_only` = `-26.43 ± 6.08`, `B_only` = `-22.61 ± 4.35`, `AABB` = `43.15 ± 5.82`, `RAND_50_50` = `45.47 ± 6.12`; shifting $X_0$ from `0` to `100` shifts mean capital to `143.33 ± 5.83` while preserving spread ($\text{std} \approx 51.5$).
+- **Modulo sensitivity (`AABB`):** mean final capital moves from negative at `mod 2` to `43.15` at `mod 3` and rises further across `mod 4` and `mod 5`.
+- **Falsification controls:** `buggy_mod_T3000` (`45.44 ± 5.85`) remains close to `AABB_T3000`, whereas `biased_rng_T3000` (`223.45 ± 5.75`) inflates returns artificially.
 
 ## Falsification & Failure Modes ($T = 3000$, $\varepsilon = 0.005$)
 
